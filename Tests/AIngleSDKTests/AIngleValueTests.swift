@@ -37,7 +37,10 @@ final class AIngleValueTests: XCTestCase {
         let data = try encoder.encode(AIngleValue.node("http://example.org/thing"))
         let json = String(data: data, encoding: .utf8) ?? ""
         XCTAssertTrue(json.contains("\"node\""))
-        XCTAssertTrue(json.contains("http://example.org/thing"))
+        // Assert on a slash-free fragment: JSONEncoder may escape forward slashes
+        // as "\/", so matching the full URL literally is brittle. The round-trip
+        // below is the real integrity check.
+        XCTAssertTrue(json.contains("example.org"))
         XCTAssertEqual(
             try roundTrip(.node("http://example.org/thing")),
             .node("http://example.org/thing")
