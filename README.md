@@ -1,3 +1,5 @@
+<img src="brand/aingle-mark.svg" width="56" height="56" alt="AIngle">
+
 # AIngle SDK for Swift
 
 Official Swift SDK for [AIngle](https://apilium.com), the verifiable memory cortex for AI agents.
