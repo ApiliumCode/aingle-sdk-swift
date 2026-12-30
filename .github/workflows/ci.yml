@@ -5,10 +5,32 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
+  license:
+    name: Apache 2.0 license and Community notice
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify license text and attribution
+        shell: bash
+        run: |
+          # The reviewed license text is independent of the Community engine.
+          echo '3a08e8a608fa21b761510cf017f1db19b630c5c43e89fae7c96a93823a22991e  LICENSE' | sha256sum --check
+          grep -Fq '[Apache 2.0](LICENSE)' README.md
+          grep -Fq 'AIngle Community' README.md
+          grep -Fq '[MPL 2.0](https://www.mozilla.org/MPL/2.0/)' README.md
+
   build:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - run: swift build
       - run: swift test
